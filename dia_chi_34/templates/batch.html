@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ rows|length }} địa chỉ</h1>
+<p class="counts">{% for key, label in status.items() %}<span class="status {{ key }}">{{ label }}: {{ counts[key] }}</span> {% endfor %}</p>
+<button id="save">Tải kết quả CSV</button>
+<table id="rows"><thead><tr><th>Địa chỉ gốc</th><th>Trạng thái</th><th>Địa chỉ mới</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.input }}</td><td><span class="status {{ r.status }}">{{ status[r.status] }}</span></td><td>
+{% if r.status == "chac_chan" %}{{ r.choices[0] }}{% elif r.choices %}<select aria-label="Chọn địa chỉ mới cho {{ r.input }}"><option value="">Chưa chọn</option>{% for c in r.choices %}<option>{{ c }}</option>{% endfor %}</select>{% else %}{{ r.old|join("; ") }}{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+<script>
+document.querySelector("#save").onclick = () => {
+  const cell = (text) => '"' + (/^[=+@-]/.test(text) ? "'" : "") + text.replaceAll('"', '""') + '"';
+  const lines = [["dia_chi", "trang_thai", "dia_chi_moi"], ...[...document.querySelectorAll("#rows tbody tr")].map((row) => {
+    const select = row.cells[2].querySelector("select");
+    const sure = row.querySelector(".chac_chan");
+    return [row.cells[0].textContent, select?.value ? "Người dùng chọn" : row.cells[1].textContent.trim(), select ? select.value : sure ? row.cells[2].textContent.trim() : ""];
+  })];
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob(["\ufeff" + lines.map((l) => l.map(cell).join(",")).join("\r\n")], {type: "text/csv"}));
+  link.download = "dia-chi-moi.csv";
+  link.click();
+};
+</script>{% endblock %}

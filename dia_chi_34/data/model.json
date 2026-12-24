@@ -1,0 +1,24 @@
+{
+ "features": {
+  "ward_similarity": 3.09057,
+  "ward_exact": 4.41754,
+  "ward_type_agrees": 2.71034,
+  "ward_type_differs": -0.44456,
+  "ward_accents": 1.58064,
+  "ward_missing": -0.09049,
+  "district_similarity": 0.96359,
+  "district_exact": 1.97915,
+  "district_type_agrees": 1.15255,
+  "district_type_differs": -0.17021,
+  "district_accents": 0.09763,
+  "district_missing": -0.61421,
+  "province_similarity": 1.20568,
+  "province_exact": 2.17031,
+  "province_missing": -0.68163,
+  "order": 0.3794,
+  "unused_text": -2.73047,
+  "ward_length": 1.8407
+ },
+ "threshold": 0.2127751247000249,
+ "alpha": 0.005
+}

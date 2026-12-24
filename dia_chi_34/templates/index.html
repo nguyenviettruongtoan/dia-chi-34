@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<form class="search" action="/"><label for="q">Địa chỉ cũ</label>
+<div><input id="q" name="q" value="{{ text }}" maxlength="300" required placeholder="Ví dụ: 12 ng trai p ben thnah q1 hcm"><button>Đổi địa chỉ</button></div>
+<p>Có thể viết tắt, thiếu dấu, sai chính tả hoặc thiếu quận/huyện.</p></form>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if result %}<section>
+<p class="status {{ result.status }}">{{ status[result.status] }}</p>
+{% if result.status == "chac_chan" %}<h1>{{ result.choices[0].ward }}, {{ result.choices[0].province }}</h1>
+{% elif result.status == "can_chon" %}<h1>Có {{ result.choices|length }} khả năng, cần kiểm tra thêm</h1>
+{% else %}<h1>Chưa đủ thông tin để xác định phường, xã</h1>{% endif %}
+{% if result.status == "can_chon" %}<table><thead><tr><th>Phường, xã mới</th><th>Từ địa chỉ cũ</th><th>Khả năng</th></tr></thead><tbody>
+{% for c in result.choices %}<tr><td><strong>{{ c.ward }}</strong><br>{{ c.province }}</td><td>{{ c.from|join("; ") }}{% if c.split %}<br><small>Phường, xã cũ này bị tách cho nhiều nơi</small>{% endif %}</td><td>{{ "%.0f"|format(100 * c.probability) }}%</td></tr>{% endfor %}
+</tbody></table>{% elif result.status == "chac_chan" %}<p>Hiểu địa chỉ cũ là: {{ result.old|map(attribute="address")|join("; ") }}</p>{% endif %}
+</section>{% endif %}
+<section class="upload"><h2>Đổi cả danh sách</h2><form method="post" action="/batch" enctype="multipart/form-data">
+<label>File CSV <input type="file" name="file" accept=".csv" required></label><label>Tên cột địa chỉ <input name="column" value="dia_chi"></label><button>Xử lý danh sách</button></form>
+<p>Tối đa 2.000 dòng. Dữ liệu chỉ được xử lý trên máy này.</p></section>
+{% endblock %}

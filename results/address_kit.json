@@ -1,0 +1,30 @@
+{
+ "sach": {
+  "correct": 0.9575,
+  "wrong": 0
+ },
+ "khong_dau": {
+  "correct": 0.95,
+  "wrong": 0
+ },
+ "viet_tat": {
+  "correct": 0.9425,
+  "wrong": 0
+ },
+ "sai_chinh_ta": {
+  "correct": 0.8575,
+  "wrong": 0.0025
+ },
+ "thieu_cap": {
+  "correct": 0.4925,
+  "wrong": 0.0025
+ },
+ "tron_loi": {
+  "correct": 0.765,
+  "wrong": 0
+ },
+ "telex": {
+  "correct": 0.0825,
+  "wrong": 0
+ }
+}
